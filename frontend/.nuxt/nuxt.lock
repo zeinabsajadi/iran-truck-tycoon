@@ -1,0 +1,11 @@
+{
+  "pid": 10530,
+  "startedAt": 1798091980261,
+  "interactive": true,
+  "command": "dev",
+  "cwd": "/mnt/c/v1/frontend",
+  "port": 3000,
+  "hostname": "::",
+  "url": "http://localhost:3000",
+  "baseURL": "/"
+}

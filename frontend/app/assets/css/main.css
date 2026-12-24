@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html,
+  body,
+  #__nuxt {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-concrete font-body text-body text-ink;
+    -webkit-tap-highlight-color: transparent;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 3px solid theme('colors.amber');
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* The shell's signature: a dashed lane line under the header. */
+  .lane-line {
+    height: 4px;
+    background-image: repeating-linear-gradient(
+      to left,
+      theme('colors.amber') 0 18px,
+      transparent 18px 30px
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

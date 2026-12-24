@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{T as e,d as t,f as n,g as r,h as i,l as a,v as o}from"./DkX7DgIC.js";var s={class:`rounded-panel border border-line bg-paper`},c={key:0,class:`border-b border-line px-4 py-2 font-display text-heading`},l={class:`p-4`},u=Object.assign(i({__name:`AppPanel`,props:{heading:{}},setup(i){return(u,d)=>(r(),n(`section`,s,[i.heading?(r(),n(`h2`,c,e(i.heading),1)):t(``,!0),a(`div`,l,[o(u.$slots,`default`)])]))}}),{__name:`AppPanel`});export{u as t};

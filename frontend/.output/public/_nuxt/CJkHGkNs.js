@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{S as e,T as t,f as n,g as r,h as i,l as a,m as o,n as s}from"./DkX7DgIC.js";import{o as c}from"./BO-M_SNu.js";var l={class:`space-y-4`},u={class:`font-display text-title`},d={class:`text-muted`},f=i({__name:`home`,setup(i){let f=s();return(i,s)=>(r(),n(`div`,l,[o(c,{asset:`homeRoad`,eager:``,class:`w-full rounded-panel`}),a(`h1`,u,t(e(f).home.heading),1),a(`p`,d,t(e(f).home.body),1)]))}});export{f as default};

@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{f as e,g as t,l as n,m as r,v as i}from"./DkX7DgIC.js";import{a,n as o,r as s,t as c}from"./BO-M_SNu.js";var l={},u={class:`mx-auto flex min-h-full max-w-md flex-col bg-concrete`},d={class:`flex-1 space-y-4 p-4`};function f(c,l){return t(),e(`div`,u,[r(a),r(s),n(`main`,d,[i(c.$slots,`default`)]),r(o)])}var p=c(l,[[`render`,f]]);export{p as default};
