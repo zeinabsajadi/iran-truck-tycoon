@@ -1,0 +1,91 @@
+{
+ "trucks": {
+  "kavir380": {
+   "name_fa": "کویر ۳۸۰",
+   "payload_t": 20,
+   "empty_l_per_100km": 31,
+   "wear_bp": 10000,
+   "hazard_bp": 10000,
+   "tank_l": 500,
+   "ref_value": 300000000
+  },
+  "zagros420": {
+   "name_fa": "زاگرس ۴۲۰",
+   "payload_t": 22,
+   "empty_l_per_100km": 29,
+   "wear_bp": 8500,
+   "hazard_bp": 7500,
+   "tank_l": 600,
+   "ref_value": 240000000,
+   "showroom_cash": 260000000,
+   "showroom_coins": 2500
+  }
+ },
+ "load_l_per_tonne_100km_x100": 55,
+ "starter": {
+  "model": "kavir380",
+  "trailer": "tipper",
+  "condition": {
+   "engine": 8200,
+   "gearbox": 8200,
+   "chassis": 8500,
+   "tyres": 7500
+  },
+  "odometer_km": 186000,
+  "node": "MINE"
+ },
+ "showroom_condition": 9500,
+ "parts": {
+  "eco": {
+   "slot": "engine",
+   "cash": 8000000,
+   "coins": 200,
+   "fuel_bp": 9400,
+   "speed": -2
+  },
+  "turbo": {
+   "slot": "engine",
+   "cash": 9000000,
+   "coins": 200,
+   "speed": 10,
+   "fuel_bp": 10200,
+   "engine_wear_bp": 10500
+  },
+  "gear": {
+   "slot": "gearbox",
+   "cash": 6000000,
+   "coins": 150,
+   "fuel_bp": 9600
+  },
+  "tyres": {
+   "slot": "tyres",
+   "cash": 5000000,
+   "coins": 150,
+   "tyre_hazard_bp": 7000,
+   "fuel_bp": 10100,
+   "tyre_wear_bp": 6000
+  },
+  "cooling": {
+   "slot": "cooling",
+   "cash": 6000000,
+   "coins": 150,
+   "engine_hazard_bp": 8000,
+   "fuel_bp": 10100,
+   "engine_wear_bp": 7000
+  }
+ },
+ "cosmetics": {
+  "paint_turquoise": 80,
+  "rims_classic": 120,
+  "sticker_road": 40,
+  "lights_amber": 100,
+  "horn_double": 60
+ },
+ "achievements": {
+  "first_delivery": 50,
+  "ten_on_time": 100,
+  "clean_10000km": 150,
+  "first_resale_profit": 100,
+  "all_cities": 100
+ }
+}

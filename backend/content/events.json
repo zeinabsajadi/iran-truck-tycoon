@@ -1,0 +1,176 @@
+{
+ "events": [
+  {
+   "code": "puncture",
+   "kind": "major",
+   "lambda_ppm_per_100km": 18000,
+   "driver": "tyres",
+   "threshold": 7000,
+   "slope_bp": 50000,
+   "options": [
+    {
+     "id": "repair",
+     "cost": 4000000,
+     "minutes": 300,
+     "set_min": {
+      "tyres": 6000
+     }
+    },
+    {
+     "id": "patch",
+     "cost": 1500000,
+     "minutes": 120,
+     "hazard_bp": 20000
+    }
+   ]
+  },
+  {
+   "code": "engine_fault",
+   "kind": "major",
+   "lambda_ppm_per_100km": 7000,
+   "driver": "engine",
+   "threshold": 7500,
+   "slope_bp": 80000,
+   "options": [
+    {
+     "id": "tow",
+     "cost": 12000000,
+     "minutes": 1800,
+     "add": {
+      "engine": 2000
+     }
+    },
+    {
+     "id": "field",
+     "cost": 6000000,
+     "minutes": 480,
+     "hazard_bp": 15000
+    },
+    {
+     "id": "limp",
+     "cost": 0,
+     "minutes": 0,
+     "speed_bp": 7000,
+     "add": {
+      "engine": -800
+     }
+    }
+   ]
+  },
+  {
+   "code": "road_closure",
+   "kind": "minor",
+   "lambda_ppm_per_100km": 8000,
+   "options": [
+    {
+     "id": "wait",
+     "cost": 0,
+     "minutes": 480
+    },
+    {
+     "id": "detour",
+     "cost": 0,
+     "minutes": 100,
+     "extra_km": 80
+    }
+   ]
+  },
+  {
+   "code": "weather",
+   "kind": "minor",
+   "lambda_ppm_per_100km": 9000,
+   "options": [
+    {
+     "id": "stop",
+     "cost": 0,
+     "minutes": 360
+    },
+    {
+     "id": "drive",
+     "cost": 0,
+     "minutes": 0,
+     "hazard_bp": 15000
+    }
+   ]
+  },
+  {
+   "code": "traffic",
+   "kind": "minor",
+   "lambda_ppm_per_100km": 12000,
+   "options": [
+    {
+     "id": "wait",
+     "cost": 0,
+     "minutes": 150
+    },
+    {
+     "id": "side_road",
+     "cost": 0,
+     "minutes": 60,
+     "extra_km": 30,
+     "add": {
+      "chassis": -100
+     }
+    }
+   ]
+  },
+  {
+   "code": "inspection",
+   "kind": "minor",
+   "lambda_ppm_per_100km": 2000,
+   "driver": "tyres",
+   "threshold": 5000,
+   "slope_bp": 20000,
+   "options": [
+    {
+     "id": "comply",
+     "cost": 0,
+     "minutes": 60
+    },
+    {
+     "id": "hurry",
+     "cost": 1500000,
+     "minutes": 15
+    }
+   ]
+  },
+  {
+   "code": "cargo_shift",
+   "kind": "minor",
+   "lambda_ppm_per_100km": 1500,
+   "rush_only": true,
+   "options": [
+    {
+     "id": "secure",
+     "cost": 0,
+     "minutes": 120
+    },
+    {
+     "id": "continue",
+     "cost": 0,
+     "minutes": 0,
+     "damage_chance_bp": 2000,
+     "damage_bp": 1000
+    }
+   ]
+  },
+  {
+   "code": "fuel_shortage",
+   "kind": "minor",
+   "lambda_ppm_per_100km": 2500,
+   "no_reserve_only": true,
+   "options": [
+    {
+     "id": "premium",
+     "cost": 1200000,
+     "minutes": 30
+    },
+    {
+     "id": "wait",
+     "cost": 0,
+     "minutes": 360
+    }
+   ]
+  }
+ ]
+}

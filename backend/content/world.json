@@ -1,0 +1,175 @@
+{
+ "nodes": {
+  "ISF": "اصفهان",
+  "YZD": "یزد",
+  "KRM": "کرمان",
+  "SHZ": "شیراز",
+  "MINE": "معدن نمونه",
+  "SAND": "معدن ماسه نمونه",
+  "QRY": "سنگ‌شکن نمونه"
+ },
+ "roads": [
+  [
+   "ISF",
+   "YZD",
+   320
+  ],
+  [
+   "YZD",
+   "KRM",
+   370
+  ],
+  [
+   "ISF",
+   "SHZ",
+   480
+  ],
+  [
+   "YZD",
+   "SHZ",
+   440
+  ],
+  [
+   "SHZ",
+   "KRM",
+   570
+  ],
+  [
+   "KRM",
+   "MINE",
+   60
+  ],
+  [
+   "YZD",
+   "SAND",
+   40
+  ],
+  [
+   "ISF",
+   "QRY",
+   45
+  ]
+ ],
+ "old_roads": [
+  [
+   "YZD",
+   "KRM"
+  ],
+  [
+   "ISF",
+   "SHZ"
+  ]
+ ],
+ "old_road": {
+  "fuel_bp": 11000,
+  "wear_bp": 13000
+ },
+ "local_nodes": [
+  "ISF",
+  "KRM",
+  "MINE",
+  "QRY",
+  "SAND",
+  "SHZ",
+  "YZD"
+ ],
+ "lanes": [
+  {
+   "id": "ore_yzd",
+   "origin": "MINE",
+   "dest": "YZD",
+   "cargo": "ore",
+   "trailer": "tipper",
+   "rate": 2300,
+   "backhaul": false,
+   "avail_bp": 6500
+  },
+  {
+   "id": "ore_isf",
+   "origin": "MINE",
+   "dest": "ISF",
+   "cargo": "ore",
+   "trailer": "tipper",
+   "rate": 2100,
+   "backhaul": false,
+   "avail_bp": 6500
+  },
+  {
+   "id": "sand_isf",
+   "origin": "SAND",
+   "dest": "ISF",
+   "cargo": "sand",
+   "trailer": "tipper",
+   "rate": 2150,
+   "backhaul": false,
+   "avail_bp": 6500
+  },
+  {
+   "id": "sand_krm",
+   "origin": "SAND",
+   "dest": "KRM",
+   "cargo": "sand",
+   "trailer": "tipper",
+   "rate": 2150,
+   "backhaul": true,
+   "avail_bp": 5000
+  },
+  {
+   "id": "rebar_krm",
+   "origin": "YZD",
+   "dest": "KRM",
+   "cargo": "rebar",
+   "trailer": "flatbed",
+   "rate": 2500,
+   "backhaul": false,
+   "avail_bp": 6500
+  },
+  {
+   "id": "rebar_isf",
+   "origin": "YZD",
+   "dest": "ISF",
+   "cargo": "rebar",
+   "trailer": "flatbed",
+   "rate": 2500,
+   "backhaul": false,
+   "avail_bp": 6500
+  },
+  {
+   "id": "rebar_shz",
+   "origin": "YZD",
+   "dest": "SHZ",
+   "cargo": "rebar",
+   "trailer": "flatbed",
+   "rate": 2500,
+   "backhaul": false,
+   "avail_bp": 6500
+  },
+  {
+   "id": "billet_shz",
+   "origin": "ISF",
+   "dest": "SHZ",
+   "cargo": "billet",
+   "trailer": "flatbed",
+   "rate": 2450,
+   "backhaul": false,
+   "avail_bp": 6500
+  },
+  {
+   "id": "billet_yzd",
+   "origin": "KRM",
+   "dest": "YZD",
+   "cargo": "billet",
+   "trailer": "flatbed",
+   "rate": 1600,
+   "backhaul": true,
+   "avail_bp": 5000
+  }
+ ],
+ "stocks": {
+  "production_t_per_day": 60,
+  "source_cap_t": 240,
+  "consumption_t_per_day": 40,
+  "dest_cap_t": 240,
+  "haulers_bp": 4000
+ }
+}

@@ -1,0 +1,261 @@
+{
+ "temperaments": {
+  "dealer": {
+   "markup_bp": 1800,
+   "reserve_bp": 9700,
+   "concession_bp": 2000,
+   "flex_bp": 1500,
+   "patience": 6,
+   "lowball_bp": 8500,
+   "bias_bp": 0,
+   "urgency_bp": 0,
+   "knows_all": true
+  },
+  "owner": {
+   "markup_bp": 1000,
+   "reserve_bp": 9400,
+   "concession_bp": 3500,
+   "flex_bp": 2500,
+   "patience": 5,
+   "lowball_bp": 8200,
+   "bias_bp": 0,
+   "urgency_bp": 0,
+   "knows_all": false
+  },
+  "impatient": {
+   "markup_bp": 600,
+   "reserve_bp": 9200,
+   "concession_bp": 5000,
+   "flex_bp": 3500,
+   "patience": 3,
+   "lowball_bp": 8000,
+   "bias_bp": 0,
+   "urgency_bp": 800,
+   "knows_all": true
+  },
+  "overconfident": {
+   "markup_bp": 1200,
+   "reserve_bp": 9500,
+   "concession_bp": 2000,
+   "flex_bp": 1500,
+   "patience": 4,
+   "lowball_bp": 8800,
+   "bias_bp": 1500,
+   "urgency_bp": 0,
+   "knows_all": true
+  },
+  "cautious": {
+   "markup_bp": 800,
+   "reserve_bp": 9600,
+   "concession_bp": 2500,
+   "flex_bp": 2000,
+   "patience": 7,
+   "lowball_bp": 8200,
+   "bias_bp": 0,
+   "urgency_bp": 0,
+   "knows_all": true
+  },
+  "hard_bargainer": {
+   "markup_bp": 1500,
+   "reserve_bp": 9300,
+   "concession_bp": 3000,
+   "flex_bp": 1000,
+   "patience": 6,
+   "lowball_bp": 9000,
+   "bias_bp": 0,
+   "urgency_bp": 0,
+   "knows_all": true
+  }
+ },
+ "honesty_shares_bp": {
+  "honest": 2500,
+  "ordinary": 4500,
+  "opportunistic": 2000,
+  "fraudulent": 1000
+ },
+ "buyers": {
+  "urgent": {
+   "ratio_bp": 9600,
+   "urgency_bp": 600,
+   "opening_bp": 9200,
+   "concession_bp": 4500,
+   "flex_bp": 3500,
+   "patience": 4,
+   "lowball_bp": 8000,
+   "inspects": false,
+   "weight": 12
+  },
+  "trader": {
+   "ratio_bp": 8800,
+   "urgency_bp": 0,
+   "opening_bp": 8500,
+   "concession_bp": 2000,
+   "flex_bp": 1500,
+   "patience": 7,
+   "lowball_bp": 8000,
+   "inspects": true,
+   "weight": 18
+  },
+  "casual": {
+   "ratio_bp": 9500,
+   "urgency_bp": 0,
+   "opening_bp": 9000,
+   "concession_bp": 3500,
+   "flex_bp": 2500,
+   "patience": 5,
+   "lowball_bp": 8000,
+   "inspects": false,
+   "weight": 30
+  },
+  "bargain": {
+   "ratio_bp": 9000,
+   "urgency_bp": 0,
+   "opening_bp": 8000,
+   "concession_bp": 2500,
+   "flex_bp": 1000,
+   "patience": 3,
+   "lowball_bp": 8000,
+   "inspects": false,
+   "weight": 15
+  },
+  "meticulous": {
+   "ratio_bp": 9700,
+   "urgency_bp": 0,
+   "opening_bp": 8800,
+   "concession_bp": 3000,
+   "flex_bp": 2000,
+   "patience": 6,
+   "lowball_bp": 8000,
+   "inspects": true,
+   "weight": 13
+  },
+  "reserved": {
+   "ratio_bp": 9400,
+   "urgency_bp": 0,
+   "opening_bp": 8900,
+   "concession_bp": 3000,
+   "flex_bp": 2000,
+   "patience": 5,
+   "lowball_bp": 8000,
+   "inspects": false,
+   "weight": 12
+  }
+ },
+ "price_step": 1000000,
+ "max_offers": 8,
+ "cooldown_days": 3,
+ "agreement_hours": 24,
+ "inspection": {
+  "basic": {
+   "cost": 1000000,
+   "minutes": 120,
+   "components": [
+    "engine",
+    "gearbox",
+    "tyres"
+   ],
+   "band": 800,
+   "tier": 1
+  },
+  "full": {
+   "cost": 3000000,
+   "minutes": 300,
+   "components": [
+    "engine",
+    "gearbox",
+    "chassis",
+    "tyres"
+   ],
+   "band": 0,
+   "tier": 2
+  }
+ },
+ "defects": {
+  "oil_leak": {
+   "component": "engine",
+   "repair_cost": 12000000,
+   "tier": 1,
+   "visible": false
+  },
+  "worn_clutch": {
+   "component": "gearbox",
+   "repair_cost": 9000000,
+   "tier": 1,
+   "visible": false
+  },
+  "frame_crack": {
+   "component": "chassis",
+   "repair_cost": 20000000,
+   "tier": 2,
+   "visible": false
+  },
+  "injector": {
+   "component": "engine",
+   "repair_cost": 6000000,
+   "tier": 2,
+   "visible": false
+  },
+  "bald_tyre": {
+   "component": "tyres",
+   "repair_cost": 4000000,
+   "tier": 1,
+   "visible": true
+  }
+ },
+ "lines": {
+  "greet": [
+   "سلام! ماشین همین‌جاست. هر چی خواستی بپرس."
+  ],
+  "volunteer": [
+   "راستش باید بگم: {part} ایراد داره."
+  ],
+  "admit": [
+   "بله، {part} یه ایراد داره."
+  ],
+  "evade": [
+   "تا حالا تو راه نذاشتتم."
+  ],
+  "unknown": [
+   "من ایرادی تو {part} ندیدم."
+  ],
+  "deny": [
+   "{part} کاملاً سالمه. خیالت راحت."
+  ],
+  "lowball": [
+   "با این پول؟ نه."
+  ],
+  "counter": [
+   "می‌تونم بیام روی {price}."
+  ],
+  "final": [
+   "پایین‌تر از {price} نمی‌تونم."
+  ],
+  "agree": [
+   "قبوله."
+  ],
+  "end": [
+   "فکر کنم به توافق نمی‌رسیم."
+  ],
+  "cite": [
+   "باشه، حق داری. قیمت رو کم می‌کنم."
+  ],
+  "confront": [
+   "خب… شاید حق با تو باشه. قیمت رو کم می‌کنم."
+  ],
+  "buyer_greet": [
+   "سلام، اومدم ماشینت رو ببینم."
+  ],
+  "buyer_counter": [
+   "من {price} می‌دم."
+  ],
+  "buyer_found": [
+   "کارشناس من {part} رو ایراددار دید."
+  ]
+ },
+ "parts_fa": {
+  "engine": "موتور",
+  "gearbox": "گیربکس",
+  "chassis": "شاسی",
+  "tyres": "لاستیک"
+ }
+}

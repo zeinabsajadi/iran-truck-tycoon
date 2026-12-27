@@ -1,0 +1,34 @@
+{
+ "kavir380|tipper|0 parts": {
+  "runs": 150,
+  "different_results": 0
+ },
+ "kavir380|tipper|4 parts": {
+  "runs": 150,
+  "different_results": 0
+ },
+ "kavir380|flatbed|0 parts": {
+  "runs": 150,
+  "different_results": 0
+ },
+ "kavir380|flatbed|4 parts": {
+  "runs": 150,
+  "different_results": 0
+ },
+ "zagros420|tipper|0 parts": {
+  "runs": 150,
+  "different_results": 0
+ },
+ "zagros420|tipper|4 parts": {
+  "runs": 150,
+  "different_results": 0
+ },
+ "zagros420|flatbed|0 parts": {
+  "runs": 150,
+  "different_results": 0
+ },
+ "zagros420|flatbed|4 parts": {
+  "runs": 150,
+  "different_results": 0
+ }
+}
