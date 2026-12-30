@@ -1,0 +1,36 @@
+{
+ "one_load": {
+  "careful": {
+   "travel_minutes": 496,
+   "economic_result": 15157897
+  },
+  "normal": {
+   "travel_minutes": 430,
+   "economic_result": 14615959
+  },
+  "rush": {
+   "travel_minutes": 358,
+   "economic_result": 14233197
+  }
+ },
+ "forced": {
+  "careful": {
+   "per_job": 8410249.190333333,
+   "per_day": 9310481.78818842,
+   "incidents_per_job": 0.2941666666666667,
+   "bad_outcome_share": 0.06941666666666667
+  },
+  "normal": {
+   "per_job": 7390060.91825,
+   "per_day": 8748856.822463412,
+   "incidents_per_job": 0.3478333333333333,
+   "bad_outcome_share": 0.0505
+  },
+  "rush": {
+   "per_job": 7891717.200333333,
+   "per_day": 10281936.159548175,
+   "incidents_per_job": 0.391,
+   "bad_outcome_share": 0.1025
+  }
+ }
+}

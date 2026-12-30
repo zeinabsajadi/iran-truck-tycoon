@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from simulation import rng
+from simulation import engine, market, rng
 from simulation.content import ContentError, load, validate
 from simulation.money import apply_bp, div_round, round_down, round_up
 
@@ -90,3 +90,10 @@ def test_bad_content_is_rejected(path, bad):
     target[path[-1]] = bad
     with pytest.raises(ContentError):
         validate(broken)
+
+
+def test_default_content_never_offers_urgent_contracts(content):
+    game = engine.new_game(content, 1)
+    for day in range(1, 300):
+        market.advance(content, game.market, day)
+        assert all(offer.kind != "urgent" for offer in game.market.offers.values())

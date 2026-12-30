@@ -81,6 +81,7 @@ def depart(
     economy = content["economy"]
     require(pace in economy["pace"], "UNKNOWN_PACE", pace)
     truck = game.trucks[trip.truck_id]
+    require(trip.offer.kind == "local" or truck.trailer == trip.offer.trailer, "TRAILER_MISMATCH")
     trip.pace, trip.route, trip.reserve = pace, route, reserve
     trip.legs = build_legs(content, truck, trip.offer, route)
     trip.advance_paid = apply_bp(trip.price, economy["advance_bp"])

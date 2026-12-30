@@ -8,19 +8,24 @@ from .runner import Scenario
 STRATEGIES = ("careful", "balanced", "aggressive")
 KIT = ("eco", "gear", "tyres", "cooling")
 
-MARKETS: dict[str, dict[str, Any]] = {
+# Starting conditions a real save can be in. Nothing else about the market changes during play.
+REACHABLE: dict[str, dict[str, object]] = {
     "base": {},
-    "urgent season": {"market": {"urgent_chance_bp": 6000, "express_chance_bp": 5000}},
+    "worn truck": {"condition": 6500},
+    "fresh truck": {"condition": 9200},
+    "low cash": {"cash": 10_000_000},
+}
+
+# Settings no game rule ever changes. They test how fragile the balance is.
+STRESS: dict[str, dict[str, object]] = {
+    "express season": {"market": {"express_chance_bp": 5000}},
     "costly days": {"economy": {"road_cost_per_day": 3_500_000}},
-    "hot market": {"market": {"demand_bp": 11500, "urgent_chance_bp": 3000}},
+    "hot market": {"market": {"demand_bp": 11500}},
     "weak demand": {"market": {"demand_bp": 8500}},
     "few offers": {"market": {"availability_bp": 6000}},
     "many offers": {"market": {"availability_bp": 14000}},
     "fuel -20%": {"economy": {"fuel_price_per_l": 17600}},
     "fuel +20%": {"economy": {"fuel_price_per_l": 26400}},
-    "worn truck": {"condition": 6500},
-    "fresh truck": {"condition": 9200},
-    "low cash": {"cash": 10_000_000},
     "costly repairs": {
         "economy": {
             "repair_cost_per_point": {
@@ -32,6 +37,13 @@ MARKETS: dict[str, dict[str, Any]] = {
         }
     },
 }
+
+# Urgent contracts are not in the MVP. Kept to study their effect; never judged by targets.
+EXPERIMENTAL: dict[str, dict[str, object]] = {
+    "urgent season": {"market": {"urgent_chance_bp": 6000, "express_chance_bp": 5000}},
+}
+
+MARKETS: dict[str, dict[str, object]] = {**REACHABLE, **STRESS, **EXPERIMENTAL}
 
 
 def strategies(trailer: str = "tipper", **extra: Any) -> dict[str, Scenario]:

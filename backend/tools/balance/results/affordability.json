@@ -1,0 +1,20 @@
+{
+ "prices": {
+  "eco": 8000000,
+  "turbo": 9000000,
+  "gear": 6000000,
+  "tyres": 5000000,
+  "cooling": 6000000
+ },
+ "all_five": 34000000,
+ "cash_at_8": {
+  "p10": 94953819,
+  "p50": 111924575,
+  "share_affording_all_five": 1.0
+ },
+ "cash_at_18": {
+  "p10": 177137719,
+  "p50": 202740604,
+  "share_affording_all_five": 1.0
+ }
+}

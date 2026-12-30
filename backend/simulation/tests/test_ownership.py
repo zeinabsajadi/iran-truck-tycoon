@@ -75,31 +75,58 @@ def test_coin_truck_adds_cannot_be_sold_and_returns_after_a_new_save(content):
     assert account.coins == 0 and len(later.trucks) == 2
 
 
-def test_original_rule_keeps_one_non_coin_truck(content):
+@pytest.mark.parametrize("rule", ["keep_non_coin", "keep_any"])
+def test_starter_is_locked_once_the_save_has_a_coin_truck(content, rule):
+    """Regression: selling the gifted starter beside a coin truck turned coins into money."""
+    game = engine.new_game(content, 1, Account(bought=2_500), sale_rule=rule)
+    unlock(game)
+    ownership.buy_showroom(content, game, SHOWROOM, "cash")  # another non-coin truck
+    ownership.buy_showroom(content, game, SHOWROOM, "coins")
+    assert code_of(lambda: ownership.can_sell(game, 1)) == "STARTER_LOCKED"
+    assert code_of(lambda: dealing.list_truck(content, game, 1, 100_000_000)) == "STARTER_LOCKED"
+
+
+def test_coin_truck_is_refused_before_payment_once_the_starter_is_sold(content):
+    account = Account(earned=100, bought=2_500)
+    game = engine.new_game(content, 1, account)
+    unlock(game)
+    ownership.buy_showroom(content, game, SHOWROOM, "cash")
+    sell(content, game, 1)
+    assert code_of(lambda: ownership.buy_showroom(content, game, SHOWROOM, "coins")) == (
+        "STARTER_SOLD"
+    )
+    assert (account.earned, account.bought, account.coin_truck) == (100, 2_500, False)
+
+
+def test_an_owned_coin_truck_right_also_waits_for_a_save_with_its_starter(content):
+    account = Account(coin_truck=True)
+    game = engine.new_game(content, 1, account)
+    unlock(game)
+    ownership.buy_showroom(content, game, SHOWROOM, "cash")
+    sell(content, game, 1)
+    assert code_of(lambda: ownership.buy_showroom(content, game, SHOWROOM, "coins")) == (
+        "STARTER_SOLD"
+    )
+    fresh = engine.new_game(content, 2, account)
+    unlock(fresh)
+    assert ownership.buy_showroom(content, fresh, SHOWROOM, "coins").acquired == "coins"
+
+
+def test_buying_the_coin_truck_withdraws_a_starter_listing(content):
     game = engine.new_game(content, 1, Account(bought=2_500))
     unlock(game)
-    ownership.buy_showroom(content, game, SHOWROOM, "coins")
-    assert code_of(lambda: ownership.can_sell(game, 1)) == "MUST_KEEP_TRUCK"
     ownership.buy_showroom(content, game, SHOWROOM, "cash")
-    ownership.can_sell(game, 1)
+    dealing.list_truck(content, game, 1, 200_000_000)
+    ownership.buy_showroom(content, game, SHOWROOM, "coins")
+    assert 1 not in game.listings and game.trucks[1].status == "idle"
 
 
-def test_keep_any_rule_turns_coins_into_game_money(content):
-    """Why the proposed rule was not adopted: the free starter becomes cash for coins."""
-    gained = {}
-    for rule in ("keep_non_coin", "keep_any"):
-        game = engine.new_game(content, 1, Account(bought=2_500), sale_rule=rule)
-        unlock(game, 0)
-        ownership.buy_showroom(content, game, SHOWROOM, "coins")
-        before = game.wallet.cash
-        try:
-            sell(content, game, 1)
-        except RuleError as error:
-            assert error.code == "MUST_KEEP_TRUCK"
-        gained[rule] = game.wallet.cash - before
-        assert [t.acquired for t in game.trucks.values()].count("coins") == 1
-    assert gained["keep_non_coin"] == 0
-    assert gained["keep_any"] > 100_000_000
+def test_the_last_non_coin_truck_cannot_be_sold(content):
+    game = engine.new_game(content, 1, Account())
+    unlock(game)
+    bought = ownership.buy_showroom(content, game, SHOWROOM, "cash")
+    sell(content, game, 1)
+    assert code_of(lambda: ownership.can_sell(game, bought.id)) == "MUST_KEEP_TRUCK"
 
 
 def test_selling_a_bought_truck(content, game):
@@ -237,3 +264,55 @@ def test_protective_parts_slow_the_wear_they_claim_to(content, game, part, compo
     for save in (game, other):
         wear(content, save.trucks[1], 2_000, loaded=True, pace="normal", road_bp=10_000)
     assert other.trucks[1].condition[component] > game.trucks[1].condition[component]
+
+
+def test_trailer_is_locked_once_a_load_is_accepted(content, game):
+    """Regression: ore could leave on a flatbed, or with no trailer at all."""
+    unlock(game)
+    ownership.buy_trailer(content, game, "flatbed")
+    offer = next(o for o in haulage.offers_for(content, game, 1) if o.trailer == "tipper")
+    haulage.accept(content, game, 1, offer.id)
+    assert code_of(lambda: ownership.couple(game, 1, "flatbed")) == "TRUCK_BUSY"
+    assert code_of(lambda: ownership.uncouple(game, 1)) == "TRUCK_BUSY"
+    assert game.trucks[1].trailer == "tipper"
+
+
+@pytest.mark.parametrize("trailer", ["flatbed", None])
+def test_departure_needs_the_trailer_the_load_requires(content, game, trailer):
+    offer = next(o for o in haulage.offers_for(content, game, 1) if o.trailer == "tipper")
+    haulage.accept(content, game, 1, offer.id)
+    game.trucks[1].trailer = trailer  # however it happened, the second check must hold
+    money = (game.wallet.cash, game.wallet.escrow)
+    assert code_of(lambda: haulage.depart(content, game)) == "TRAILER_MISMATCH"
+    assert (game.wallet.cash, game.wallet.escrow, game.trip.state) == (*money, "prepared")
+
+
+def test_local_work_departs_without_a_trailer(content, game):
+    ownership.uncouple(game, 1)
+    offer = haulage.offers_for(content, game, 1)[-1]
+    haulage.accept(content, game, 1, offer.id)
+    haulage.depart(content, game)
+    assert game.trip.state == "en_route"
+
+
+def test_parts_cannot_be_fitted_or_removed_from_another_city(content, game):
+    unlock(game)
+    ownership.buy_part(content, game, "eco", "cash")
+    haulage.travel_to(content, game, "SHZ")
+    assert code_of(lambda: ownership.fit_part(content, game, 1, "eco")) == "NOT_AT_TRUCK"
+    haulage.travel_to(content, game, "MINE")
+    ownership.fit_part(content, game, 1, "eco")
+    haulage.travel_to(content, game, "SHZ")
+    assert code_of(lambda: ownership.remove_part(game, 1, "engine")) == "NOT_AT_TRUCK"
+    assert game.trucks[1].parts == {"engine": "eco"}
+
+
+def test_parts_of_a_sold_truck_can_be_fitted_again(content, game):
+    unlock(game)
+    bought = ownership.buy_showroom(content, game, SHOWROOM, "cash")
+    ownership.buy_part(content, game, "tyres", "cash")
+    ownership.fit_part(content, game, bought.id, "tyres")
+    sell(content, game, bought.id)
+    haulage.travel_to(content, game, game.trucks[1].node)
+    assert ownership.owned_parts(game) == {"tyres"}
+    ownership.fit_part(content, game, 1, "tyres")

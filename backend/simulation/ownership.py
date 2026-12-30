@@ -1,6 +1,6 @@
 """Trucks, trailers, parts, repairs and coins."""
 
-from .common import advance_clock, at_truck, get_truck, idle_truck
+from .common import advance_clock, at_truck, get_truck
 from .content import Content
 from .errors import require
 from .money import BP, apply_bp
@@ -59,15 +59,23 @@ def buy_showroom(content: Content, game: Game, model: str, pay_with: str) -> Tru
     require("showroom_cash" in spec, "NOT_IN_SHOWROOM", model)
     require(game.stage >= 2, "STAGE_TOO_LOW")
     has_room(content, game)
+    starter: Truck | None = None
     if pay_with == "cash":
         can_purchase(game)
         game.wallet.spend("truck_purchase", spec["showroom_cash"])
     else:
         require(pay_with == "coins", "BAD_PAYMENT", pay_with)
         require(all(t.acquired != "coins" for t in game.trucks.values()), "ALREADY_OWNED")
+        # Checked before any coins move: with a coin truck the gifted starter cannot be sold,
+        # so a save that already sold it cannot take one.
+        starter = next((t for t in game.trucks.values() if t.acquired == "grant"), None)
+        require(starter is not None, "STARTER_SOLD")
         if not game.account.coin_truck:  # a later save claims its right for free
             spend_coins(game.account, spec["showroom_coins"])
             game.account.coin_truck = True
+        if starter is not None and starter.id in game.listings:  # a pending sale is withdrawn
+            del game.listings[starter.id]
+            starter.status = "idle"
     condition = {
         name: content["vehicles"]["showroom_condition"]
         for name in ("engine", "gearbox", "chassis", "tyres")
@@ -82,8 +90,14 @@ def buy_trailer(content: Content, game: Game, kind: str) -> None:
     game.spare_trailers.append((kind, game.location))
 
 
+def _trailer_free(game: Game, truck_id: int) -> None:
+    """An accepted load was checked against this truck's trailer, so it may not change."""
+    require(not (game.trip and game.trip.truck_id == truck_id), "TRUCK_BUSY", "load accepted")
+
+
 def couple(game: Game, truck_id: int, kind: str) -> None:
     truck = at_truck(game, truck_id)
+    _trailer_free(game, truck_id)
     require((kind, truck.node) in game.spare_trailers, "NO_TRAILER_HERE", kind)
     game.spare_trailers.remove((kind, truck.node))
     if truck.trailer:
@@ -150,7 +164,7 @@ def buy_part(content: Content, game: Game, code: str, pay_with: str) -> None:
 
 def fit_part(content: Content, game: Game, truck_id: int, code: str) -> None:
     """A part is one physical object: it is fitted to at most one truck at a time."""
-    truck = idle_truck(game, truck_id)
+    truck = at_truck(game, truck_id)
     require(code in owned_parts(game), "NOT_OWNED", code)
     require(all(code not in t.parts.values() for t in game.trucks.values()), "PART_IN_USE", code)
     truck.parts[content["vehicles"]["parts"][code]["slot"]] = code
@@ -158,7 +172,7 @@ def fit_part(content: Content, game: Game, truck_id: int, code: str) -> None:
 
 
 def remove_part(game: Game, truck_id: int, slot: str) -> None:
-    truck = idle_truck(game, truck_id)
+    truck = at_truck(game, truck_id)
     require(slot in truck.parts, "NO_PART", slot)
     del truck.parts[slot]
 
@@ -174,6 +188,10 @@ def can_sell(game: Game, truck_id: int) -> None:
     truck = get_truck(game, truck_id)
     require(truck.acquired != "coins", "COIN_TRUCK_UNSELLABLE")
     require(
+        truck.acquired != "grant" or all(t.acquired != "coins" for t in game.trucks.values()),
+        "STARTER_LOCKED",
+    )
+    require(
         truck.status != "on_trip" and not (game.trip and game.trip.truck_id == truck_id),
         "TRUCK_BUSY",
         truck.status,
@@ -188,6 +206,7 @@ def can_sell(game: Game, truck_id: int) -> None:
 
 def uncouple(game: Game, truck_id: int) -> None:
     truck = at_truck(game, truck_id)
+    _trailer_free(game, truck_id)
     require(truck.trailer is not None, "NO_TRAILER_HERE")
     game.spare_trailers.append((truck.trailer or "", truck.node))
     truck.trailer = None

@@ -52,6 +52,7 @@ class Plan:
     buy_parts: str | None = None  # cash | coins
     keep_old_truck: bool = False
     wait_for_better: bool = False
+    force_pace: str | None = None  # experiment: isolate the effect of pace
     switch_margin_bp: int = 2_000  # how much better another truck's job must be to switch
 
 
@@ -65,7 +66,16 @@ class Candidate:
     fare_km: int
 
 
-def pace_for(content: Content, game: Game, strategy: str, truck_id: int, offer: Offer) -> str:
+def pace_for(
+    content: Content,
+    game: Game,
+    strategy: str,
+    truck_id: int,
+    offer: Offer,
+    forced: str | None = None,
+) -> str:
+    if forced:
+        return forced
     if strategy == "careful":
         return "careful"
     if strategy == "aggressive":
@@ -77,10 +87,17 @@ def pace_for(content: Content, game: Game, strategy: str, truck_id: int, offer: 
     return "normal"
 
 
-def evaluate(content: Content, game: Game, strategy: str, truck_id: int, offer: Offer) -> Candidate:
+def evaluate(
+    content: Content,
+    game: Game,
+    strategy: str,
+    truck_id: int,
+    offer: Offer,
+    forced: str | None = None,
+) -> Candidate:
     truck = game.trucks[truck_id]
     cargo, price = haulage.terms(content, game, truck, offer)
-    pace = pace_for(content, game, strategy, truck_id, offer)
+    pace = pace_for(content, game, strategy, truck_id, offer, forced)
     fare_km = roads.distance(game.location, truck.node)
     fare = fare_km * content["economy"]["travel_fare_per_km"]
     fare_minutes = travel.driving_minutes(content, fare_km, content["economy"]["travel_speed_kmh"])
@@ -101,9 +118,9 @@ def evaluate(content: Content, game: Game, strategy: str, truck_id: int, offer: 
     return best
 
 
-def candidates(content: Content, game: Game, strategy: str) -> list[Candidate]:
+def candidates(content: Content, game: Game, plan: Plan) -> list[Candidate]:
     return [
-        evaluate(content, game, strategy, truck.id, offer)
+        evaluate(content, game, plan.strategy, truck.id, offer, plan.force_pace)
         for truck in game.trucks.values()
         if truck.status == "idle"
         for offer in haulage.offers_for(content, game, truck.id)
@@ -111,11 +128,11 @@ def candidates(content: Content, game: Game, strategy: str) -> list[Candidate]:
 
 
 def choose_job(content: Content, game: Game, plan: Plan) -> tuple[Candidate, list[Candidate]]:
-    found = candidates(content, game, plan.strategy)
+    found = candidates(content, game, plan)
     waited = 0
     while plan.wait_for_better and waited < 2 and not _good_enough(content, game, found):
         haulage.pass_day(content, game)
-        found = candidates(content, game, plan.strategy)
+        found = candidates(content, game, plan)
         waited += 1
     return pick_best(content, game, plan, found), found
 
@@ -180,12 +197,21 @@ def _buy_parts(content: Content, game: Game, pay: str) -> None:
         except RuleError:
             continue
     best = max(game.trucks.values(), key=lambda t: (t.model == "zagros420", -t.id))
+    _strip_other_trucks(game, best.id)
     for code in sorted(ownership.owned_parts(game)):
         if best.status == "idle" and code not in best.parts.values():
             try:
                 ownership.fit_part(content, game, best.id, code)
             except RuleError:
                 pass
+
+
+def _strip_other_trucks(game: Game, keep: int) -> None:
+    """A part is one object: take it off other trucks first. Only possible where they stand."""
+    for truck in game.trucks.values():
+        if truck.id != keep and truck.status == "idle" and truck.node == game.location:
+            for slot in list(truck.parts):
+                ownership.remove_part(game, truck.id, slot)
 
 
 def _buy_truck(content: Content, game: Game, plan: Plan) -> None:

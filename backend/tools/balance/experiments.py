@@ -1,14 +1,18 @@
 """Matched-configuration, resale, part payback and return-load experiments."""
 
 import json
+import statistics
 import sys
 from collections.abc import Callable
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
-from simulation import dealing, engine, ownership
-from simulation.content import load
+from simulation import dealing, engine, haulage, ownership, trip, valuation
+from simulation.content import Content, load
 from simulation.errors import RuleError
+from simulation.market import Offer
+from simulation.state import Game
 
 from . import policies, scenarios
 from .report import aggregate, summary
@@ -169,9 +173,140 @@ def careful_vs_balanced(runs: int = 1200) -> dict[str, Any]:
     return out
 
 
+def fairness(runs: int, windows: tuple[int, ...] = (10, 20, 30, 40, 60)) -> dict[str, Any]:
+    """Free and paying player with the same kit, on the same seeds, over growing windows."""
+    content = load()
+    out: dict[str, Any] = {}
+    free_plan = scenarios.PROGRESSION["free: truck + parts"]
+    paid_plan = scenarios.PROGRESSION["coins: truck + parts"]
+    for jobs in windows:
+        free = [run(content, replace(free_plan, jobs=jobs), 10_000 + i) for i in range(runs)]
+        paid = [run(content, replace(paid_plan, jobs=jobs), 10_000 + i) for i in range(runs)]
+
+        def mean(rows: list[dict[str, Any]], key: str) -> float:
+            return statistics.fmean(float(r[key]) for r in rows)
+
+        def median(rows: list[dict[str, Any]], key: str) -> float:
+            return statistics.median(float(r[key]) for r in rows)
+
+        per_job = mean(free, "operating_profit") / jobs
+        cash_lead = median(paid, "end_cash") - median(free, "end_cash")
+        out[str(jobs)] = {
+            "profit_per_job_free": per_job,
+            "profit_per_job_paid": mean(paid, "operating_profit") / jobs,
+            "profit_lead": mean(paid, "operating_profit") / mean(free, "operating_profit") - 1,
+            "cash_median_free": median(free, "end_cash"),
+            "cash_median_paid": median(paid, "end_cash"),
+            "cash_lead_in_free_jobs": cash_lead / per_job,
+            "upgraded_share_free": mean(free, "upgraded_jobs") / jobs,
+            "upgraded_share_paid": mean(paid, "upgraded_jobs") / jobs,
+        }
+    return out
+
+
+def affordability(runs: int) -> dict[str, Any]:
+    """Cash a free player holds at contracts 8 and 18, against what all five parts cost."""
+    content = load()
+    prices = {code: p["cash"] for code, p in content["vehicles"]["parts"].items()}
+    out: dict[str, Any] = {"prices": prices, "all_five": sum(prices.values())}
+    for jobs in (8, 18):
+        cash = sorted(
+            run(content, Scenario(jobs=jobs), 10_000 + i)["end_cash"] for i in range(runs)
+        )
+        out[f"cash_at_{jobs}"] = {
+            "p10": cash[runs // 10],
+            "p50": cash[runs // 2],
+            "share_affording_all_five": sum(c >= out["all_five"] for c in cash) / runs,
+        }
+    return out
+
+
+def pace(runs: int) -> dict[str, Any]:
+    """Pace on one identical load, then forced over whole careers with everything else equal."""
+    content = load()
+    game = engine.new_game(content, 1)
+    offer = Offer(
+        "x", "ore_yzd", "MINE", "YZD", "tipper", 20, 430, 23_500_000, "standard", False, 9
+    )
+    out: dict[str, Any] = {"one_load": {}, "forced": {}}
+    for name in content["economy"]["pace"]:
+        q = trip.quote(content, game.trucks[1], offer, offer.price, 20, name)
+        out["one_load"][name] = {
+            "travel_minutes": q.travel_minutes,
+            "economic_result": q.economic_result,
+        }
+        result = aggregate(Scenario(policies.Plan(force_pace=name)), runs)
+        out["forced"][name] = {
+            "per_job": result["profit_per_job"]["mean"],
+            "per_day": result["profit_per_day"]["mean"],
+            "incidents_per_job": result["incidents_per_job"],
+            "bad_outcome_share": result["bad_outcome_share"],
+        }
+    return out
+
+
+def skilled_flip(runs: int) -> dict[str, Any]:
+    """A patient trader: best-value listing, asks high, haggles, waits for a fair buyer."""
+    content = load()
+    step = content["negotiation"]["price_step"]
+    profits: list[float] = []
+    for seed in range(runs):
+        game = engine.new_game(content, seed)
+        game.stage = 2
+        game.wallet.receive("test_funds", 2_000_000_000)
+        try:
+            listing = max(
+                dealing.used_listings(content, game),
+                key=lambda kv: (
+                    valuation.value(content, kv[1], game.day)
+                    - dealing.open_listing(content, game, kv[0]).current
+                ),
+            )[0]
+            bought = policies.buy_used(content, game, listing)
+            if bought is None:
+                continue
+            day = game.day
+            proceeds = _patient_sale(content, game, bought[0], step)
+        except RuleError:
+            continue
+        if proceeds:
+            idle = content["economy"]["idle_day_cost"] * (game.day - day)
+            profits.append(float(proceeds - bought[1] - idle))
+    return {
+        "completed": len(profits),
+        **summary(profits),
+        "profitable_share": sum(p > 0 for p in profits) / len(profits),
+    }
+
+
+def _patient_sale(content: Content, game: Game, truck_id: int, step: int) -> int:
+    fair = dealing.estimate(content, game, truck_id)
+    dealing.list_truck(content, game, truck_id, fair * 115 // 100 // step * step)
+    for attempt in range(40):
+        key = dealing.next_buyer(content, game, truck_id)
+        if key is None:
+            haulage.pass_day(content, game)
+            continue
+        session = game.sessions[key]
+        ask = max(session.current + step, session.current * 118 // 100 // step * step)
+        while session.state == "active" and session.patience > 1 and ask > session.current:
+            dealing.negotiate(content, game, key, session.turn, "offer", ask)
+            ask = (ask + session.current) // 2 // step * step
+        if session.state == "active":
+            dealing.negotiate(content, game, key, session.turn, "accept")
+        if session.state == "agreed" and (session.agreed >= fair * 9 // 10 or attempt >= 30):
+            return dealing.confirm_sale(content, game, key, session.turn)
+        haulage.pass_day(content, game)
+    return 0
+
+
 # The exact sizes used for the committed results.
 EXPERIMENTS: dict[str, Callable[[], dict[str, Any]]] = {
     "matched": lambda: matched(150),
+    "fairness": lambda: fairness(500),
+    "affordability": lambda: affordability(1000),
+    "pace": lambda: pace(300),
+    "skilled_flip": lambda: skilled_flip(600),
     "flips": lambda: flips(600),
     "fleet": lambda: fleet(500),
     "coins": lambda: coins(20, 1100),

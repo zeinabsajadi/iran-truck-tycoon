@@ -98,7 +98,7 @@ def run(
         ownership.add_truck(
             game, model, "YZD", dict(game.trucks[1].condition), acquired="cash", trailer=trailer
         )
-    second_jobs = 0
+    second_jobs = incidents = upgraded_jobs = 0
     strategy = scenario.plan.strategy
     start_cash, start_worth = game.wallet.cash, net_worth(content, game)
     seen: dict[int, dict[str, int]] = {t: dict(v.condition) for t, v in game.trucks.items()}
@@ -145,9 +145,11 @@ def run(
         while (code := haulage.advance(content, game)) is not None:
             choice = policies.incident_choice(strategy, code, game.trucks[truck.id])
             haulage.choose(content, game, choice)
+            incidents += 1
         result = game.last_result
         assert result is not None  # noqa: S101
         outcomes[result.outcome] += 1
+        upgraded_jobs += truck.model == "zagros420"
         commission += result.commission
         penalty += result.penalty
         delivered_before = True
@@ -204,5 +206,7 @@ def run(
         "km": kms,
         "coin_marks": coin_marks,
         "second_jobs": second_jobs,
+        "incidents": incidents,
+        "upgraded_jobs": upgraded_jobs,
         **reached,
     }

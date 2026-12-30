@@ -1,98 +1,98 @@
 {
  "flatbed|900": {
-  "offered": 1505,
-  "rejected_share": 0.9441860465116279,
-  "per_job": 7475094.078249999,
-  "per_day": 8852466.77879267
+  "offered": 1460,
+  "rejected_share": 0.9527397260273973,
+  "per_job": 7357652.915,
+  "per_day": 8703842.140187735
  },
  "flatbed|1200": {
-  "offered": 1400,
-  "rejected_share": 0.8314285714285714,
-  "per_job": 7625451.812583334,
-  "per_day": 9179293.840872964
+  "offered": 1428,
+  "rejected_share": 0.8627450980392157,
+  "per_job": 7450475.1949166665,
+  "per_day": 8925982.975209609
  },
  "flatbed|1500": {
-  "offered": 1308,
-  "rejected_share": 0.4724770642201835,
-  "per_job": 7895869.399666667,
-  "per_day": 9771497.457672546
+  "offered": 1318,
+  "rejected_share": 0.5212443095599393,
+  "per_job": 7615977.507833333,
+  "per_day": 9331289.36088436
  },
  "flatbed|1600": {
-  "offered": 1238,
-  "rejected_share": 0.37075928917609047,
-  "per_job": 8008565.180249999,
-  "per_day": 9983135.944872765
+  "offered": 1239,
+  "rejected_share": 0.3833736884584342,
+  "per_job": 7695324.272083334,
+  "per_day": 9507360.597611545
  },
  "flatbed|1700": {
-  "offered": 1195,
-  "rejected_share": 0.27531380753138074,
-  "per_job": 8093825.108666667,
-  "per_day": 10151075.013711607
+  "offered": 1185,
+  "rejected_share": 0.2767932489451477,
+  "per_job": 7771061.62975,
+  "per_day": 9660307.336401533
  },
  "flatbed|1900": {
-  "offered": 1193,
-  "rejected_share": 0.08298407376362113,
-  "per_job": 8324186.984833333,
-  "per_day": 10627441.073804555
+  "offered": 1164,
+  "rejected_share": 0.08333333333333333,
+  "per_job": 7985923.837833333,
+  "per_day": 10103073.746638848
  },
  "flatbed|2150": {
-  "offered": 1188,
-  "rejected_share": 0.003367003367003367,
-  "per_job": 8570223.250333333,
-  "per_day": 11026095.417391317
+  "offered": 1161,
+  "rejected_share": 0.004306632213608958,
+  "per_job": 8170262.71625,
+  "per_day": 10397389.028314466
  },
  "flatbed|2400": {
-  "offered": 1200,
+  "offered": 1176,
   "rejected_share": 0.0,
-  "per_job": 8924017.07375,
-  "per_day": 11516403.238624953
+  "per_job": 8440589.513249999,
+  "per_day": 10775695.185451664
  },
  "tipper|900": {
-  "offered": 122,
-  "rejected_share": 0.9836065573770492,
-  "per_job": 5639759.348499999,
-  "per_day": 5285563.787428825
+  "offered": 128,
+  "rejected_share": 0.984375,
+  "per_job": 5020201.005916667,
+  "per_day": 4680828.433946894
  },
  "tipper|1200": {
-  "offered": 108,
-  "rejected_share": 0.7870370370370371,
-  "per_job": 5655609.397083334,
-  "per_day": 5311527.975626917
+  "offered": 110,
+  "rejected_share": 0.7454545454545455,
+  "per_job": 5040666.859,
+  "per_day": 4700426.096047886
  },
  "tipper|1500": {
-  "offered": 110,
-  "rejected_share": 0.7363636363636363,
-  "per_job": 5682046.150416667,
-  "per_day": 5339179.755796675
+  "offered": 113,
+  "rejected_share": 0.7079646017699115,
+  "per_job": 5061769.815833333,
+  "per_day": 4726679.255097058
  },
  "tipper|1600": {
-  "offered": 218,
-  "rejected_share": 0.7844036697247706,
-  "per_job": 6044370.3175,
-  "per_day": 5777624.662399694
+  "offered": 211,
+  "rejected_share": 0.7345971563981043,
+  "per_job": 5434889.870250001,
+  "per_day": 5178835.404629996
  },
  "tipper|1700": {
-  "offered": 427,
-  "rejected_share": 0.7798594847775175,
-  "per_job": 6590015.492,
-  "per_day": 6522699.349917134
+  "offered": 374,
+  "rejected_share": 0.7620320855614974,
+  "per_job": 5944131.397833333,
+  "per_day": 5848494.728222701
  },
  "tipper|1900": {
-  "offered": 825,
-  "rejected_share": 0.72,
-  "per_job": 7571701.7155,
-  "per_day": 8541479.27159223
+  "offered": 728,
+  "rejected_share": 0.7293956043956044,
+  "per_job": 6939746.91575,
+  "per_day": 7743016.521194233
  },
  "tipper|2150": {
-  "offered": 1168,
-  "rejected_share": 0.4623287671232877,
-  "per_job": 9018593.01925,
-  "per_day": 11211276.360394223
+  "offered": 1123,
+  "rejected_share": 0.43455031166518254,
+  "per_job": 8427442.638333334,
+  "per_day": 10345279.913314037
  },
  "tipper|2400": {
-  "offered": 1337,
-  "rejected_share": 0.27898279730740466,
-  "per_job": 9982081.289583333,
-  "per_day": 12530003.478527496
+  "offered": 1273,
+  "rejected_share": 0.2128829536527887,
+  "per_job": 9371638.537,
+  "per_day": 11541649.776181713
  }
 }

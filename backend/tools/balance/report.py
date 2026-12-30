@@ -77,6 +77,8 @@ def aggregate(scenario: Scenario, runs: int) -> dict[str, Any]:
         }
     result["late_share"] = sum(r["late"] for r in rows) / (runs * scenario.jobs)
     result["failed_share"] = sum(r["failed"] for r in rows) / (runs * scenario.jobs)
+    result["incidents_per_job"] = sum(r["incidents"] for r in rows) / (runs * scenario.jobs)
+    result["bad_outcome_share"] = result["late_share"] + result["failed_share"]
     result["sold_share"] = sum(any(h[1] == "sold" for h in r["history"]) for r in rows) / runs
     result["runs"], result["jobs"] = runs, scenario.jobs
     return result

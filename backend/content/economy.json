@@ -26,7 +26,7 @@
  "travel_speed_kmh": 60,
  "offer_life_days": 2,
  "express_chance_bp": 3000,
- "urgent_chance_bp": 1200,
+ "urgent_chance_bp": 0,
  "pace": {
   "careful": {
    "speed": 52,

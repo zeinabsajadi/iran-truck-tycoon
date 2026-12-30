@@ -1,0 +1,52 @@
+{
+ "10": {
+  "profit_per_job_free": 8329119.8014,
+  "profit_per_job_paid": 8627934.084,
+  "profit_lead": 0.035875853598572816,
+  "cash_median_free": 106034597.5,
+  "cash_median_paid": 134831078.0,
+  "cash_lead_in_free_jobs": 3.45732576630243,
+  "upgraded_share_free": 0.0,
+  "upgraded_share_paid": 0.1994
+ },
+ "20": {
+  "profit_per_job_free": 8706460.055599999,
+  "profit_per_job_paid": 9963762.5463,
+  "profit_lead": 0.14441029794782123,
+  "cash_median_free": 208536804.0,
+  "cash_median_paid": 260350160.5,
+  "cash_lead_in_free_jobs": 5.95113928842683,
+  "upgraded_share_free": 0.0,
+  "upgraded_share_paid": 0.5997
+ },
+ "30": {
+  "profit_per_job_free": 9119004.2794,
+  "profit_per_job_paid": 10547269.888266666,
+  "profit_lead": 0.15662517146670774,
+  "cash_median_free": 237020002.5,
+  "cash_median_paid": 387814268.0,
+  "cash_lead_in_free_jobs": 16.536264363933576,
+  "upgraded_share_free": 0.09573333333333332,
+  "upgraded_share_paid": 0.7331333333333333
+ },
+ "40": {
+  "profit_per_job_free": 9865147.7849,
+  "profit_per_job_paid": 10931727.783750001,
+  "profit_lead": 0.1081159676576311,
+  "cash_median_free": 345244136.0,
+  "cash_median_paid": 512060249.5,
+  "cash_lead_in_free_jobs": 16.909641612803366,
+  "upgraded_share_free": 0.3055,
+  "upgraded_share_paid": 0.79985
+ },
+ "60": {
+  "profit_per_job_free": 10721376.602666667,
+  "profit_per_job_paid": 11296700.108366666,
+  "profit_lead": 0.0536613465808955,
+  "cash_median_free": 607704996.5,
+  "cash_median_paid": 765874829.5,
+  "cash_lead_in_free_jobs": 14.752754134264748,
+  "upgraded_share_free": 0.537,
+  "upgraded_share_paid": 0.8665666666666667
+ }
+}
